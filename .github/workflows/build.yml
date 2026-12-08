@@ -9,7 +9,7 @@ jobs:
       matrix:
         features: ["--all-features"]
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@0717577d45739eb3c851188b29f50ed6c0b2194e # v2.8.0
       - uses: actions-rs/toolchain@e80cf306a4a2376f1a804ce29fce47c5a937e136
         with:
           components: rustfmt
@@ -21,7 +21,7 @@ jobs:
       matrix:
         features: ["--all-features"]
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@0717577d45739eb3c851188b29f50ed6c0b2194e # v2.8.0
       - uses: actions-rs/toolchain@e80cf306a4a2376f1a804ce29fce47c5a937e136
         with:
           components: rustfmt
@@ -35,7 +35,7 @@ jobs:
       matrix:
         features: ["--all-features"]
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@0717577d45739eb3c851188b29f50ed6c0b2194e # v2.8.0
       - run: rustup component add clippy
       - uses: reinismu/clippy-check@ce65cdb6b7d4419dcd2e3b2125134b89c1dadecf
         with:
@@ -49,10 +49,10 @@ jobs:
       matrix:
         os: [ubuntu-latest]
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@0717577d45739eb3c851188b29f50ed6c0b2194e # v2.8.0
       - uses: actions-rs/toolchain@e80cf306a4a2376f1a804ce29fce47c5a937e136
       - name: Cache cargo target
-        uses: actions/cache@v3
+        uses: actions/cache@6f8efc29b200d32929f49075959781ed54ec270c # v3.5.0
         with:
           key: test-${{ hashFiles('Cargo.lock') }}
           path: target/
